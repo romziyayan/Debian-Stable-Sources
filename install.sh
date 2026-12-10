@@ -41,6 +41,7 @@ sudo apt install htop btop unzip git curl wget fastfetch screen tmux tasksel tra
 sudo a2enmod rewrite
 sudo a2enmod headers
 sudo a2enmod expires
+sudo a2enmod deflate
 sudo systemctl restart apache2
 echo "<?php phpinfo(); ?>" | sudo tee /var/www/html/info.php
 sudo timedatectl set-timezone Asia/Jakarta
