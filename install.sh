@@ -29,14 +29,14 @@ Types: deb deb-src
 URIs: https://deb.debian.org/debian-security-debug/
 Suites: stable-security-debug
 Components: contrib main non-free-firmware non-free
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg"
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
 swapFile="/swap"
 sudo dd if=/dev/zero of=$swapFile bs=1M count=1025
 sudo chmod 600 $swapFile
 sudo mkswap -f $swapFile
 sudo swapon $swapFile
-echo "$swapFile swap swap defaults 0 0" | sudo tee -a /etc/fstab
+echo "$swapFile swap swap defaults 0 0" | sudo tee -a /etc/fstab > /dev/null
 #echo "59 23 1 * * /sbin/reboot" | sudo crontab -
 sudo tee /etc/systemd/system/auto-reboot.service > /dev/null << EOF
 [Unit]
@@ -70,12 +70,15 @@ sudo tee /var/www/html/info.php > /dev/null << EOF
 <?php phpinfo(); ?>
 EOF
 sudo timedatectl set-timezone Asia/Jakarta
-echo "LANG=en_US.UTF-8
+sudo tee /etc/locale.conf > /dev/null << EOF
+LANG=en_US.UTF-8
 LANGUAGE=en_US.UTF-8
-LC_ALL=id_ID.UTF-8" | sudo tee /etc/locale.conf
-echo "en_US.UTF-8 UTF-8
-id_ID.UTF-8 UTF-8" | sudo tee -a /etc/locale.gen
+LC_ALL=id_ID.UTF-8
+EOF
+sudo tee -a /etc/locale.gen > /dev/null << EOF
+en_US.UTF-8 UTF-8
+id_ID.UTF-8 UTF-8
+EOF
 sudo locale-gen
 sudo tailscale funnel --bg 80
-sudo systemctl daemon-reload
-sudo reboot
+sudo systemctl reboot
