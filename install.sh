@@ -66,9 +66,7 @@ sudo a2enmod headers
 sudo a2enmod expires
 sudo a2enmod deflate
 sudo systemctl restart apache2
-sudo tee /var/www/html/info.php > /dev/null << EOF
-<?php phpinfo(); ?>
-EOF
+echo "<?php phpinfo(); ?>" | sudo tee /var/www/html/info.php > /dev/null
 sudo timedatectl set-timezone Asia/Jakarta
 sudo tee /etc/locale.conf > /dev/null << EOF
 LANG=en_US.UTF-8
